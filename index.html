@@ -4,34 +4,36 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
-         background:#000;color:#888;font:15px -apple-system,sans-serif}
-    #fb{display:none;padding:14px 28px;border:0;border-radius:10px;
-        background:#2ea6ff;color:#fff;font-size:16px}
+    body{margin:0;padding:40px 20px;background:#000;color:#888;
+         font:14px -apple-system,sans-serif;text-align:center}
+    button{margin-top:24px;padding:14px 28px;border:0;border-radius:10px;
+           background:#2ea6ff;color:#fff;font-size:16px}
   </style>
 </head>
 <body>
-  <div id="msg">Открываем…</div>
+  <div id="msg">init…</div>
   <button id="fb">Открыть игру</button>
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
 
-    const target = 'https://35628175.mediadunk.link?click_id=tgtest005&s1=stormrush';
+    const target = 'https://35628175.mediadunk.link?click_id=tgtest007&s1=stormrush';
     const browser = tg.platform === 'ios' ? 'safari' : 'chrome';
+    const msg = document.getElementById('msg');
 
-    function go() { tg.openLink(target, { try_browser: browser }); }
+    msg.textContent = 'platform: ' + tg.platform + ' | v' + tg.version;
 
-    setTimeout(go, 150);
-    setTimeout(() => tg.close(), 900);
+    function go() {
+      try {
+        tg.openLink(target, { try_browser: browser });
+        msg.textContent += ' | openLink вызван';
+      } catch (e) {
+        msg.textContent = 'ОШИБКА: ' + e.message;
+      }
+    }
 
-    // страховка: если через 2 сек юзер всё ещё здесь — показываем кнопку
-    setTimeout(() => {
-      document.getElementById('msg').style.display = 'none';
-      const b = document.getElementById('fb');
-      b.style.display = 'block';
-      b.onclick = go;
-    }, 2000);
+    setTimeout(go, 300);
+    document.getElementById('fb').onclick = go;
   </script>
 </body>
-</html>
+</html></html>
