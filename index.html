@@ -3,19 +3,35 @@
 <head>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+         background:#000;color:#888;font:15px -apple-system,sans-serif}
+    #fb{display:none;padding:14px 28px;border:0;border-radius:10px;
+        background:#2ea6ff;color:#fff;font-size:16px}
+  </style>
 </head>
 <body>
-  <button id="go">Открыть игру</button>
+  <div id="msg">Открываем…</div>
+  <button id="fb">Открыть игру</button>
   <script>
     const tg = window.Telegram.WebApp;
-    tg.ready(); tg.expand();
+    tg.ready();
 
-    const target = 'https://35628175.mediadunk.link?click_id=tgtest003&s1=stormrush';
+    const target = 'https://35628175.mediadunk.link?click_id=tgtest005&s1=stormrush';
+    const browser = tg.platform === 'ios' ? 'safari' : 'chrome';
 
-    document.getElementById('go').onclick = () => {
-      const browser = tg.platform === 'ios' ? 'safari' : 'chrome';
-      tg.openLink(target, { try_browser: browser });
-    };
+    function go() { tg.openLink(target, { try_browser: browser }); }
+
+    setTimeout(go, 150);
+    setTimeout(() => tg.close(), 900);
+
+    // страховка: если через 2 сек юзер всё ещё здесь — показываем кнопку
+    setTimeout(() => {
+      document.getElementById('msg').style.display = 'none';
+      const b = document.getElementById('fb');
+      b.style.display = 'block';
+      b.onclick = go;
+    }, 2000);
   </script>
 </body>
 </html>
