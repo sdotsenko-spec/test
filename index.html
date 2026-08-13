@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <button id="go">Открыть игру</button>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready(); tg.expand();
+
+    const target = 'https://35628175.mediadunk.link?click_id=tgtest003&s1=stormrush';
+
+    document.getElementById('go').onclick = () => {
+      const browser = tg.platform === 'ios' ? 'safari' : 'chrome';
+      tg.openLink(target, { try_browser: browser });
+    };
+  </script>
+</body>
+</html>
